@@ -137,6 +137,7 @@ export const sportX = {
   liveUrl: "https://sportx78.netlify.app",
   github: "https://github.com/DHRUV7801/SportX",
   blurb: "A sports e-commerce learning project, deployed on Netlify.",
+  image: "/assets/sportx/01-hero.png",
 } as const;
 
 export const timeline = [
