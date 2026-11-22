@@ -3,51 +3,70 @@
 import Image from "next/image";
 import { motion } from "motion/react";
 import { zenZ } from "@/data/content";
+import { DetailBlocks } from "@/components/ui/DetailBlocks";
+import { TiltLogo } from "@/components/ui/TiltLogo";
 
 export function ZenZCaseStudy() {
   return (
     <section id="zen-z" className="mx-auto max-w-6xl px-6 py-32">
-      <div className="mb-16 max-w-2xl">
-        <p className="mb-3 text-sm uppercase tracking-widest text-accent">
-          01 — Zen-Z
-        </p>
-        <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">
-          Meet new people in six steps.
-        </h2>
-        <p className="mt-4 text-muted">
-          I designed the complete booking flow in Figma, then shipped it to
-          real students at JNU Jaipur. Every screen below is the app as it
-          runs today.
-        </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a
-            href={zenZ.playStoreUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-full bg-foreground px-5 py-2 text-sm font-medium text-background"
-          >
-            Get it on Google Play
-          </a>
-          <a
-            href={zenZ.iosUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-full border border-white/15 px-5 py-2 text-sm font-medium"
-          >
-            iPhone? Get it here
-          </a>
+      <div className="mb-16 grid items-center gap-10 md:grid-cols-12 md:gap-6">
+        <div className="order-2 md:order-1 md:col-span-7">
+          <h1 className="text-7xl font-black leading-none tracking-tighter sm:text-8xl md:text-9xl">
+            Zen-Z
+          </h1>
+          <p className="mb-3 mt-6 font-mono text-xs uppercase tracking-[0.2em] text-accent">
+            01 — Zen-Z
+          </p>
+          <h2 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
+            Meet new people in{" "}
+            <span className="font-display italic font-normal text-accent">
+              six steps
+            </span>
+            .
+          </h2>
+          <p className="mt-4 max-w-xl text-muted leading-relaxed">
+            I designed the complete booking flow in Figma, then shipped it to
+            real students at JNU Jaipur. Every screen below is the app as it
+            runs today.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href={zenZ.playStoreUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="pop rounded-full bg-foreground px-5 py-2 text-sm font-medium text-background"
+            >
+              Get it on Google Play
+            </a>
+            <a
+              href={zenZ.iosUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="pop rounded-full border border-white/15 px-5 py-2 text-sm font-medium"
+            >
+              iPhone? Get it here
+            </a>
+          </div>
+        </div>
+
+        <div className="order-1 md:order-2 md:col-span-5">
+          <TiltLogo
+            src="/assets/zen-z/logo/zen-z-logo-nobg.png"
+            alt="Zen-Z logo"
+            className="mx-auto w-full max-w-sm md:max-w-none"
+          />
         </div>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="-mx-6 flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-6 [scrollbar-color:var(--accent)_transparent] [scrollbar-width:thin]">
         {zenZ.steps.map((step, i) => (
           <motion.div
             key={step.n}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.5, delay: i * 0.05 }}
-            className="rounded-2xl border border-white/10 bg-white/[0.02] p-5"
+            className="w-[240px] shrink-0 snap-start rounded-2xl border border-white/10 bg-white/[0.02] p-5 sm:w-[260px]"
           >
             <div className="relative mb-4 aspect-[9/16] overflow-hidden rounded-xl bg-black">
               <Image
@@ -55,7 +74,7 @@ export function ZenZCaseStudy() {
                 alt={step.title}
                 fill
                 className="object-cover"
-                sizes="(min-width: 1024px) 320px, 45vw"
+                sizes="260px"
               />
             </div>
             <div className="mb-1 text-xs font-mono text-accent">{step.n}</div>
@@ -64,6 +83,8 @@ export function ZenZCaseStudy() {
           </motion.div>
         ))}
       </div>
+
+      <DetailBlocks blocks={zenZ.appDetail} />
     </section>
   );
 }

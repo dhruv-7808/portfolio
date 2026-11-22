@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { MotionPreferenceProvider } from "@/components/providers/MotionPreference";
+import { CursorFollower } from "@/components/ui/CursorFollower";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -32,7 +34,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        {children}
+        <MotionPreferenceProvider>
+          <CursorFollower />
+          {children}
+        </MotionPreferenceProvider>
       </body>
     </html>
   );

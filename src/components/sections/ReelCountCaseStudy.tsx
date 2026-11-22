@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion } from "motion/react";
 import { reelCount } from "@/data/content";
+import { DetailBlocks } from "@/components/ui/DetailBlocks";
 
 export function ReelCountCaseStudy() {
   return (
@@ -12,13 +13,17 @@ export function ReelCountCaseStudy() {
       style={{ ["--local-accent" as string]: "#b5651d" }}
     >
       <div className="mb-16 max-w-2xl">
-        <p className="mb-3 text-sm uppercase tracking-widest text-[color:var(--local-accent)]">
-          02 — Reel Count
+        <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[color:var(--local-accent)]">
+          03 — Reel Count
         </p>
-        <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">
-          A tested habit-breaker, built in a week.
+        <h2 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
+          A tested habit-breaker, built in{" "}
+          <span className="font-display italic font-normal text-[color:var(--local-accent)]">
+            a week
+          </span>
+          .
         </h2>
-        <p className="mt-4 text-muted">{reelCount.blurb}</p>
+        <p className="mt-4 text-muted leading-relaxed">{reelCount.blurb}</p>
         <div className="mt-4 text-sm text-muted">
           {reelCount.built} · {reelCount.stack}
         </div>
@@ -26,7 +31,7 @@ export function ReelCountCaseStudy() {
           href={reelCount.github}
           target="_blank"
           rel="noreferrer"
-          className="mt-6 inline-block rounded-full border border-white/15 px-5 py-2 text-sm font-medium"
+          className="pop mt-6 inline-block rounded-full border border-white/15 px-5 py-2 text-sm font-medium"
         >
           Code
         </a>
@@ -56,6 +61,11 @@ export function ReelCountCaseStudy() {
           </motion.div>
         ))}
       </div>
+
+      <DetailBlocks
+        blocks={reelCount.detail}
+        accentClass="text-[color:var(--local-accent)]"
+      />
     </section>
   );
 }

@@ -5,6 +5,10 @@
   --foreground: #f2f2f0;
   --muted: #9a9a94;
   --accent: #ff3b30;
+  --cream: #202024;
+  --cream-2: #121214;
+  --cream-foreground: #f4f4f2;
+  --cream-muted: #a3a3a0;
 }
 
 @theme inline {
@@ -12,6 +16,10 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-cream: var(--cream);
+  --color-cream-2: var(--cream-2);
+  --color-cream-foreground: var(--cream-foreground);
+  --color-cream-muted: var(--cream-muted);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-instrument-serif);
@@ -26,4 +34,43 @@ body {
 ::selection {
   background: var(--accent);
   color: #fff;
+}
+
+.pop {
+  transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.pop:hover {
+  transform: scale(1.03);
+}
+.pop:active {
+  transform: scale(0.97);
+}
+
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 0.24s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.link-underline:hover {
+  background-size: 100% 1px;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow 14s linear infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee var(--marquee-duration, 22s) linear infinite;
 }

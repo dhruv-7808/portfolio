@@ -3,18 +3,23 @@
 import Image from "next/image";
 import { motion } from "motion/react";
 import { zenZ } from "@/data/content";
+import { DetailBlocks } from "@/components/ui/DetailBlocks";
 
 export function ZenZAdminCaseStudy() {
   return (
     <section id="zen-z-admin" className="mx-auto max-w-6xl px-6 py-24">
       <div className="mb-10 max-w-2xl">
-        <p className="mb-3 text-sm uppercase tracking-widest text-accent">
+        <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-accent">
           Zen-Z admin dashboard
         </p>
-        <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">
-          Designed the UI that runs Zen-Z.
+        <h2 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
+          Designed the UI that{" "}
+          <span className="font-display italic font-normal text-accent">
+            runs
+          </span>{" "}
+          Zen-Z.
         </h2>
-        <p className="mt-4 text-muted">
+        <p className="mt-4 text-muted leading-relaxed">
           The matching board, moderation queue, and payments tracking —
           designed so one person on the team can build every table by hand,
           fast.
@@ -58,6 +63,8 @@ export function ZenZAdminCaseStudy() {
           </motion.div>
         ))}
       </div>
+
+      <DetailBlocks blocks={zenZ.adminDetail} />
     </section>
   );
 }
