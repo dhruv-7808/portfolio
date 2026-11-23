@@ -1,3 +1,10 @@
+type StoryStep = {
+  n: string;
+  heading: string;
+  body: string;
+  image?: string;
+};
+
 export const profile = {
   name: "Dhruv Goyal",
   title: "Full-Stack Developer & Flutter",
@@ -5,7 +12,7 @@ export const profile = {
   status: "Open to internships",
   email: "dhruvgm78@gmail.com",
   linkedin: "https://linkedin.com/in/dhruv-goyal-494991313",
-  github: "https://github.com/DHRUV7801",
+  github: "https://github.com/dhruv-7808",
   leetcode: "https://leetcode.com/u/dhruv-78/",
   resumeUrl: "/resume/Dhruv_Goyal_Resume.pdf",
   heroSub:
@@ -44,8 +51,8 @@ export const stack = [
     projects: "zen-z.site, Zen-Z social",
   },
   {
-    tool: "Flutter & Dart",
-    use: "Mobile app development",
+    tool: "Kotlin & Jetpack Compose",
+    use: "Native Android app development",
     projects: "Reel Count",
   },
   {
@@ -206,45 +213,46 @@ export const reelCount = {
   name: "Reel Count",
   tagline: "Digital wellbeing, built independently in one week.",
   built: "October 2026 · built in 1 week",
-  stack: "Flutter, Dart",
-  github: "https://github.com/DHRUV7801/app",
+  stack: "Kotlin, Jetpack Compose",
+  github: "https://github.com/dhruv-7808/reel-count",
   blurb:
     "Tracks screen time and reels/shorts watched across Instagram, YouTube, Facebook, and Snapchat. Daily limits, a color-changing counter, and a sound warning at the limit. Privacy-first — no login, no ads, no internet access, fully on-device.",
-  detail: [
+  previewImage: "/assets/reel-count/mobile-app-screenshots/01-dashboard-glance.png",
+  steps: [
     {
-      heading: "Why I built it",
+      n: "01",
+      heading: "The problem",
       body: "I was watching more reels than I wanted to admit. Most screen-time apps just show a number at the end of the day — I wanted something that interrupted the habit in the moment, not a report I'd ignore.",
     },
     {
-      heading: "One week, solo",
+      n: "02",
+      heading: "Built solo, in a week",
       body: "Designed and built alone in October 2026, in a single week — from the first screen to a working app with daily limits, counters, and per-app settings.",
     },
     {
-      heading: "A counter that escalates",
-      body: "The on-screen counter changes color as you approach your limit — mint green, then amber, then red — and plays a sound once you cross it, so the warning is felt, not just read.",
-    },
-    {
-      heading: "Privacy as a feature, not a footnote",
-      body: "No login, no ads, no internet access at all. Every number — screen time, reel counts, limits — is calculated and stored entirely on-device.",
-    },
-  ],
-  screens: [
-    {
-      title: "Dashboard at a glance",
-      caption: "Screen time today and reels watched today, per-app breakdown.",
+      n: "03",
+      heading: "A dashboard that doesn't hide the number",
+      body: "Screen time today and reels watched today, broken down per app — the first thing you see, not something you have to dig for.",
       image: "/assets/reel-count/mobile-app-screenshots/01-dashboard-glance.png",
     },
     {
-      title: "Screen time history",
-      caption: "Weekly bar chart plus a per-app breakdown for the selected day.",
+      n: "04",
+      heading: "A counter that escalates",
+      body: "The on-screen counter changes color as you approach your limit — mint green, then amber, then red — and plays a sound once you cross it, so the warning is felt, not just read. History backs it up with a weekly bar chart.",
       image: "/assets/reel-count/mobile-app-screenshots/02-insights-history.png",
     },
     {
-      title: "Per-app limits",
-      caption: "Daily time limit and daily reel limit toggles, per app.",
+      n: "05",
+      heading: "Limits you set, per app",
+      body: "Daily time limit and daily reel limit toggles, per app — Instagram, YouTube, Facebook, and Snapchat each configured on their own.",
       image: "/assets/reel-count/mobile-app-screenshots/03-per-app-limit-sheet.png",
     },
-  ],
+    {
+      n: "06",
+      heading: "Privacy as a feature, not a footnote",
+      body: "No login, no ads, no internet access at all. Every number — screen time, reel counts, limits — is calculated and stored entirely on-device.",
+    },
+  ] as StoryStep[],
 } as const;
 
 export const sportX = {
@@ -307,7 +315,7 @@ export const workItems = [
     year: "2026",
     overview:
       "A fully offline digital-wellbeing app I designed and built alone in a week, to break my own reels-scrolling habit.",
-    image: reelCount.screens[0].image,
+    image: reelCount.previewImage,
     previewPosition: "50% 6%",
   },
   {

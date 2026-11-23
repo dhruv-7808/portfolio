@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { motion } from "motion/react";
 import { reelCount } from "@/data/content";
-import { DetailBlocks } from "@/components/ui/DetailBlocks";
 
 export function ReelCountCaseStudy() {
   return (
@@ -37,35 +36,52 @@ export function ReelCountCaseStudy() {
         </a>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-3">
-        {reelCount.screens.map((screen, i) => (
+      <div className="space-y-16">
+        {reelCount.steps.map((step, i) => (
           <motion.div
-            key={screen.title}
+            key={step.n}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5, delay: i * 0.08 }}
-            className="rounded-2xl border border-white/10 bg-white/[0.02] p-5"
+            transition={{ duration: 0.5, delay: i * 0.05 }}
+            className="grid gap-8 border-t border-white/10 pt-10 md:grid-cols-12 md:items-center"
           >
-            <div className="relative mb-4 aspect-[9/16] overflow-hidden rounded-xl bg-black">
-              <Image
-                src={screen.image}
-                alt={screen.title}
-                fill
-                className="object-cover"
-                sizes="(min-width: 1024px) 320px, 90vw"
-              />
+            <div
+              className={
+                step.image
+                  ? `md:col-span-6 ${i % 2 === 0 ? "md:order-1" : "md:order-2"}`
+                  : "md:col-span-12"
+              }
+            >
+              <div className="mb-3 font-mono text-sm text-[color:var(--local-accent)]">
+                {step.n}
+              </div>
+              <h3 className="text-2xl font-bold tracking-tight">
+                {step.heading}
+              </h3>
+              <p className="mt-3 max-w-xl text-muted leading-relaxed">
+                {step.body}
+              </p>
             </div>
-            <h3 className="font-medium">{screen.title}</h3>
-            <p className="mt-1 text-sm text-muted">{screen.caption}</p>
+
+            {step.image && (
+              <div
+                className={`md:col-span-6 ${i % 2 === 0 ? "md:order-2" : "md:order-1"}`}
+              >
+                <div className="relative mx-auto aspect-[9/16] w-full max-w-[260px] overflow-hidden rounded-2xl border border-white/10 bg-black">
+                  <Image
+                    src={step.image}
+                    alt={step.heading}
+                    fill
+                    className="object-cover"
+                    sizes="260px"
+                  />
+                </div>
+              </div>
+            )}
           </motion.div>
         ))}
       </div>
-
-      <DetailBlocks
-        blocks={reelCount.detail}
-        accentClass="text-[color:var(--local-accent)]"
-      />
     </section>
   );
 }

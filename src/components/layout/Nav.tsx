@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { profile } from "@/data/content";
-import { MotionToggle } from "@/components/ui/MotionToggle";
 import { CommandPalette } from "@/components/ui/CommandPalette";
 
 const links = [
@@ -30,7 +29,6 @@ export function Nav() {
         </div>
         <div className="flex items-center gap-3">
           <CommandPalette />
-          <MotionToggle />
           <a
             href={profile.resumeUrl}
             className="pop rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-80"
